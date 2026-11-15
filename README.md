@@ -101,3 +101,10 @@ Added Doguboxd (TMDB, diary, Letterboxd import and Android WebView; device-local
 There are 8 projects, 15 images across 5 galleries and 18 original repository assets. Source URLs and blob/file hashes are in the asset manifests. Preserved the existing palette, liquid-glass effects, contact dialog, original wordmark, team credits and six compact project accordions. Fixed screenshot grid tracks so full images fit their preview boxes.
 
 Validation: source asset integrity, HTML structure/IDs/translations, JavaScript syntax, browser TR/EN and dark/light checks, CorePulse gallery images/keyboard close, 320/390 px overflow checks and project filters (cloud 5, software 6, AI 1, all 8). Browser console had no errors.
+
+
+## User-supplied pixel portfolio — 15 November 2026
+
+The current entry point is the user-supplied, self-contained English pixel portfolio. Its inline styles, scripts, layout, animations, wordmark and imagery are preserved. Older standalone files remain for existing assets and links. Replaced generic process and skills copy with concrete project language. Biography now consistently says Ankara, where Doğukan lives and studies; the historical Bolu internship remains unchanged.
+
+CorePulse includes a short real troubleshooting note: a registered UE could not pass traffic because the gNB advertised 0.0.0.0 as its GTP address. Advertising the actual pod IP restored the path, with 5/5 external ping replies in the tested lab. Source: https://github.com/lazypanic999/CorePulse/blob/main/docs/lab-integration.md (31 October live-check section). This is a lab observation; live model prediction remains unbuilt.
