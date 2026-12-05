@@ -2,7 +2,7 @@
 
 Personal engineering portfolio at [dogukansaglik.com](https://dogukansaglik.com/).
 
-Bilingual Turkish/English content, dark/light liquid glass themes, current CV, project details, experience and certificate downloads. Built with plain HTML, CSS and JavaScript; no build or package installation required.
+English-language portfolio with a pixel interface, project case studies, work experience, and a CV. Built with plain HTML, CSS and JavaScript. No build step or package installation is required.
 
 ## Deployment
 
@@ -10,25 +10,21 @@ GitHub Pages serves the root of the `main` branch. `CNAME` preserves the custom 
 
 ## Editing
 
-- `index.html`: content; keep `data-tr` and `data-en` translations in sync.
-- `style.css`: base layout and typography.
-- `clear.css`: subtle transparent surfaces, prominent name, responsive layouts and animations.
-- `app.js`: language/theme preferences, project filters and certificate links.
-- `motion.js`: motion preferences, section reveals, pointer tilt and scroll progress.
+- `index.html`: current content, base styles and pixel effects.
+- `portfolio-work.css` and `portfolio-work.js`: project cards and keyboard-accessible project tabs. All case studies are readable without JavaScript.
 - `assets/Dogukan-Saglik-CV.pdf`: current resume.
 - `assets/dust-mites.TTF`: the original logo font.
 - `certs/`: certificate PDFs.
 
 Run `python -m http.server 4173` from the repository root to preview locally.
 
-The wave button pauses continuous animation; the operating system's reduced-motion preference is respected. Glass panels have opaque fallbacks for browsers without backdrop blur. Email links open the visitor's email app. No form backend, tracking or credentials are included.
+Sound starts off for new visitors and can be enabled from the navigation. The operating system's reduced-motion preference is respected. Contact links offer email and a copy button.
 
-
-Document previews use the original PDFs plus 13 rendered page images in `assets/previews/`. `experience.js` provides a keyboard-accessible dialog, real loading skeletons and an error state; PDF download/new-tab links remain available. The preview manifest includes source SHA-256 values. Regenerate previews whenever replacing a PDF. Theme preference is applied before first paint; View Transitions provide the theme change animation, with reduced-motion handling.
+The CV opens directly from the home page, experience section and footer. When replacing it, regenerate its preview in `assets/previews/`, update the preview manifest, and update the CV link version in `index.html`.
 
 ## Selected projects and screenshots
 
-The portfolio features TunnelScope, CorePulse, Itinerarium, OpsCommand, Open5GS + UERANSIM and Two-Server WordPress Lab. Team credits and prototype limitations are stated on the relevant cards. Itinerarium's AI integration is described from its repository, not attributed to the resume.
+Restivra, TunnelScope and CorePulse are featured with screenshots, published results and links to the projects. Other projects are available below the NATS and CloudEvents contributions.
 
 `projects.js` and `projects.css` provide bilingual screenshot galleries with keyboard navigation, focus restoration, real loading skeletons and error fallbacks. The galleries contain 13 original repository images, including screenshots and a labelled validation summary, served locally without cropping. The original TunnelScope repository logo is retained among the source assets; its card now uses the current blue project logo supplied by the user. `assets/projects/sources.json` records their public source URLs and SHA-256 hashes. Keep it and both caption translations in sync when changing an image.
 

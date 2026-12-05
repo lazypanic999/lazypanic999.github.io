@@ -120,5 +120,11 @@
     "repository": "https://github.com/lazypanic999/CorePulse",
     "source": "https://raw.githubusercontent.com/lazypanic999/CorePulse/main/assets/dashboard-glass-mobile-full.png",
     "sha256": "d24430db89357d2cf09d4b4226175b0309f41673da27c5817371bd890c4aa07a"
+  },
+  {
+    "file": "restivra-dashboard.jpg",
+    "repository": "https://github.com/lazypanic999/restivra",
+    "source": "https://raw.githubusercontent.com/lazypanic999/restivra/main/docs/screenshots/dashboard.jpg",
+    "sha256": "1b8df2212bf9d32bcfcd1f51c0b088088cfd4cfeb928f6925793bafff2f09bed"
   }
 ]

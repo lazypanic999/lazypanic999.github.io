@@ -362,6 +362,8 @@ main{position:relative;z-index:1}
 .bh-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
 .bh-cap{position:absolute;left:var(--gut);right:var(--gut);bottom:14px;display:flex;justify-content:space-between;gap:20px;color:var(--mut);pointer-events:none}
 </style>
+<link rel="stylesheet" href="/portfolio-work.css">
+<script src="/portfolio-work.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -372,9 +374,9 @@ main{position:relative;z-index:1}
 <header class="nav">
   <a class="brand" href="#top" aria-label="Doğukan Sağlık, lazypanic.dev, back to top"><span class="bn">Doğukan Sağlık</span><span class="wm"><span class="wl">lazypanic</span><span class="wd">.dev</span></span></a>
   <nav class="links" aria-label="Sections">
+    <a href="#work" data-nav="work">Work</a>
     <a href="#story" data-nav="story">Story</a>
     <a href="#process" data-nav="process">Method</a>
-    <a href="#work" data-nav="work">Work</a>
     <a href="#learn" data-nav="learn">Learning</a>
     <a href="#experience" data-nav="experience">Experience</a>
   </nav>
@@ -391,7 +393,13 @@ main{position:relative;z-index:1}
     <h1 aria-label="Doğukan Sağlık"><span class="ln"><span class="l1">Doğukan</span></span><span class="ln"><span class="l2">Sağlık</span></span></h1>
     <div class="hrow">
       <div class="hl"><span class="open mono"><i class="dot" aria-hidden="true"></i>Open to jobs and internships</span><span class="loc mono">Ankara, Türkiye</span></div>
-      <p class="lead">Fourth-year computer engineering student working on networking tools and Kubernetes labs. I share the code on GitHub.</p>
+      <div class="hero-intro">
+        <p class="lead">I’m a final-year computer engineering student in Ankara. I build tools for troubleshooting networks and testing whether systems and backups recover.</p>
+        <div class="hero-actions">
+          <a class="pill solid" href="#work">See projects <span aria-hidden="true">↓</span></a>
+          <a class="pill" href="/assets/Dogukan-Saglik-CV.pdf?v=20261205" target="_blank" rel="noopener">Open CV <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
   </div>
   <div class="paint" id="paint">
@@ -405,10 +413,150 @@ main{position:relative;z-index:1}
   <span>Linux</span><i></i><span>Networking</span><i></i><span>Python</span><i></i><span>Go</span><i></i><span>Docker</span><i></i><span>Kubernetes</span><i></i><span>OpenStack</span><i></i><span>React</span><i></i><span>Node.js</span><i></i><span>Helm</span><i></i>
 </div></div>
 
+<!-- WORK -->
+<section class="work" id="work" data-sec="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="whead">
+      <h2 id="work-title">Selected projects</h2>
+      <p>PostgreSQL restores, packets lost on the way back, and a 5G lab that keeps checking after Kubernetes says it’s ready.</p>
+    </div>
+
+    <div class="project-explorer" id="project-explorer">
+      <div class="case-tabs" hidden>
+        <button id="tab-restivra" type="button" data-case="project-restivra">
+          <span class="case-name">Restivra</span><span class="case-category">PostgreSQL backups</span>
+        </button>
+        <button id="tab-tunnelscope" type="button" data-case="project-tunnelscope">
+          <span class="case-name">TunnelScope</span><span class="case-category">Network diagnostics</span>
+        </button>
+        <button id="tab-corepulse" type="button" data-case="project-corepulse">
+          <span class="case-name">CorePulse</span><span class="case-category">5G service recovery</span>
+        </button>
+      </div>
+
+      <article class="case-panel" id="project-restivra">
+        <div class="case-copy">
+          <span class="case-status mono">Go / React / PostgreSQL · Pilot</span>
+          <h3>Restivra</h3>
+          <p>Restores an existing PostgreSQL backup in an isolated container, runs your SQL checks and keeps the report. It can catch a stale backup even when the restore succeeds.</p>
+          <div class="case-actions">
+            <a class="pill solid" href="/restivra/">Watch the demo <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://github.com/lazypanic999/restivra">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="case-figure">
+          <a class="case-image" href="/assets/projects/restivra-dashboard.jpg" target="_blank" rel="noopener" aria-label="Open the Restivra dashboard screenshot">
+            <img src="/assets/projects/restivra-dashboard.jpg" alt="Restivra dashboard with backup checks, verification status and run history" loading="lazy" decoding="async">
+            <span aria-hidden="true">↗</span>
+          </a>
+          <figcaption>Restivra dashboard with demo data</figcaption>
+        </figure>
+        <div class="case-evidence">
+          <div><div class="case-result"><strong>75 min</strong><span>pilot test</span></div><p>Worker shutdowns and database restarts left zero test containers or private job files behind.</p></div>
+          <a href="https://github.com/lazypanic999/restivra/releases/tag/v0.1.0-pilot.5">Read the test results <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="case-panel" id="project-tunnelscope">
+        <div class="case-copy">
+          <span class="case-status mono">Python / IPv4 / IPv6 · Alpha</span>
+          <h3>TunnelScope</h3>
+          <p>Ping works, SSH works, then a file copy over the VPN hangs. TunnelScope compares logs from both ends to show which packets arrived and which replies made it back.</p>
+          <div class="case-actions">
+            <a class="pill solid" href="https://pypi.org/project/tunnelscope/">Open on PyPI <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://github.com/lazypanic999/tunnelscope">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="case-figure">
+          <a class="case-image" href="/assets/projects/tunnelscope-v07-report.png" target="_blank" rel="noopener" aria-label="Open the TunnelScope report screenshot">
+            <img src="/assets/projects/tunnelscope-v07-report.png" alt="TunnelScope HTML report matching sender and receiver observations by packet size" loading="lazy" decoding="async">
+            <span aria-hidden="true">↗</span>
+          </a>
+          <figcaption>HTML report from a controlled return-path test</figcaption>
+        </figure>
+        <div class="case-evidence">
+          <div><div class="case-result"><strong>1,400 B</strong><span>reply lost</span></div><p>The probe arrived and a 24-byte ACK could get back. A reply as large as the probe couldn’t.</p></div>
+          <a href="https://github.com/lazypanic999/tunnelscope/blob/main/docs/validation/asymmetric-return.md">Read the lab report <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="case-panel" id="project-corepulse">
+        <div class="case-copy">
+          <span class="case-status mono">Go / Kubernetes / Open5GS · Preview</span>
+          <h3>CorePulse</h3>
+          <p>I built CorePulse to see what happens when a function in our 5G lab goes down. It tracks pod readiness and tests the packet path separately.</p>
+          <div class="case-actions">
+            <a class="pill solid" href="https://github.com/lazypanic999/CorePulse">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://github.com/lazypanic999/open5gs-ueransim-kubernetes">Shared 5G lab <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="case-figure">
+          <a class="case-image" href="/assets/projects/corepulse-dashboard-degraded.png" target="_blank" rel="noopener" aria-label="Open the CorePulse dashboard screenshot">
+            <img src="/assets/projects/corepulse-dashboard-degraded.png" alt="CorePulse dashboard showing ready Kubernetes pods with failed packet checks" loading="lazy" decoding="async">
+            <span aria-hidden="true">↗</span>
+          </a>
+          <figcaption>Dashboard capture from the Open5GS lab</figcaption>
+        </figure>
+        <div class="case-evidence">
+          <div><div class="case-result"><strong>Pod ready</strong><span>traffic still down</span></div><p>In the first UPF experiment, the replacement pod was ready before the simulated phone could reach it again.</p></div>
+          <a href="https://github.com/lazypanic999/CorePulse/blob/main/docs/validated-signals.md">See what the lab measures <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="contributions">
+      <h3>Open source contributions</h3>
+      <div class="contribution-grid">
+        <a href="https://github.com/nats-io/nats.py/pull/1098">
+          <span class="mono">Merged PR #1098</span>
+          <strong>NATS Python client <span aria-hidden="true">↗</span></strong>
+          <p>Preserved alternate stream locations in both JetStream APIs and added regression tests.</p>
+        </a>
+        <a href="https://github.com/cloudevents/sdk-javascript/pull/671">
+          <span class="mono">Merged PR #671</span>
+          <strong>CloudEvents JavaScript SDK <span aria-hidden="true">↗</span></strong>
+          <p>Documented validation and HTTP 400 handling for incoming events and batches.</p>
+        </a>
+      </div>
+    </div>
+    <details class="other-projects">
+      <summary>More projects</summary>
+      <div class="list">
+        <a class="row reveal" href="https://github.com/lazypanic999/open5gs-ueransim-kubernetes" target="_blank" rel="noopener" data-dg="1">
+          <span class="no" aria-hidden="true">01</span>
+          <div><h3>Open5GS + UERANSIM</h3>
+            <p class="sum">A 5G standalone network that rebuilds from scratch on Kubernetes. A simulated phone registers, opens a session and sends traffic through the core. Built together with Alperen Gül, and CorePulse runs on top of it.</p>
+            <div class="thumb"><div class="dg"><div class="r"><b>UE</b><s></s><b>gNB</b><s></s><b class="c">5G core</b></div><div class="k">AMF · SMF · UPF on Kubernetes</div></div></div></div>
+          <div class="side"><div class="tg"><span>Kubernetes</span><span>Helm</span><span>Bash</span><span>GitHub Actions</span></div><span class="ver">Shared lab</span></div>
+          <span class="ar" aria-hidden="true">↗</span>
+        </a>
+        <a class="row reveal" href="https://github.com/lazypanic999/Itinerarium" target="_blank" rel="noopener" data-img="/assets/projects/itinerarium-plan.jpeg">
+          <span class="no" aria-hidden="true">02</span>
+          <div><h3>Itinerarium</h3>
+            <p class="sum">Type a destination and a language model plans the trip day by day. A map, weather, a currency converter and a travel journal live in the same app, on web and Android from one codebase.</p>
+            <div class="thumb"><img loading="lazy" alt="Itinerarium day-by-day trip plan" src="/assets/projects/itinerarium-plan.jpeg" onerror="this.parentNode.remove()"></div></div>
+          <div class="side"><div class="tg"><span>JavaScript</span><span>Capacitor</span><span>Node.js</span><span>NVIDIA NIM</span><span>Leaflet</span></div><span class="ver">Web + Android</span></div>
+          <span class="ar" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="more">
+        <a class="card reveal" href="https://github.com/lazypanic999/OpsCommand" target="_blank" rel="noopener"><h4>OpsCommand <em>↗</em></h4><p>Team chat and Kubernetes commands on one screen. A course project I built with a team.</p><div class="tg"><span>React</span><span>Node.js</span><span>WebSocket</span><span>MongoDB</span></div></a>
+        <a class="card reveal" style="--d:1" href="https://github.com/lazypanic999/two-server-wordpress-lab" target="_blank" rel="noopener"><h4>Two-Server WordPress Lab <em>↗</em></h4><p>Web server and database split across two virtual machines, with the remote database connection checked end to end.</p><div class="tg"><span>Ubuntu</span><span>Debian</span><span>MariaDB</span><span>Apache</span></div></a>
+        <a class="card reveal" style="--d:2" href="https://github.com/lazypanic999/doguboxd" target="_blank" rel="noopener"><h4>Doguboxd <em>↗</em></h4><p>My own film diary with a TMDB catalog, a watchlist, half-star ratings and Letterboxd import. The web version is live and Android is in testing.</p><div class="tg"><span>JavaScript</span><span>Cloudflare Workers</span><span>TMDB</span></div></a>
+        <a class="card reveal" href="https://github.com/lazypanic999/world-cup-draft-game" target="_blank" rel="noopener"><h4>World Cup Draft Game <em>↗</em></h4><p>Pick a formation, spin a wheel for each position, then watch your squad play a 16-team World Cup with live commentary.</p><div class="tg"><span>React</span><span>Vite</span><span>CSS</span></div></a>
+        <a class="card reveal" style="--d:1" href="https://github.com/lazypanic999/huawei-band-nabiz-widget" target="_blank" rel="noopener"><h4>Huawei Band Widget <em>↗</em></h4><p>A small always-on-top Windows window that shows heart rate, read from the local address of Huawei HR Overlay.</p><div class="tg"><span>Python</span><span>Tkinter</span></div></a>
+      </div>
+    </details>
+    <div class="links2"><a class="pill mag" href="https://github.com/lazypanic999" target="_blank" rel="noopener">All repositories on GitHub ↗</a></div>
+  </div>
+  <div class="pv" id="pv" aria-hidden="true"><img id="pvImg" alt="" hidden><div class="dg" id="pvDg" hidden><div class="r"><b>UE</b><s></s><b>gNB</b><s></s><b class="c">5G core</b></div><div class="k">AMF · SMF · UPF on Kubernetes</div></div></div>
+</section>
+
 <!-- STORY -->
 <section class="story" id="story" data-sec="story">
   <div class="wrap">
-    <div class="eyebrow reveal"><b>01</b> / Where I come from</div>
+    <div class="eyebrow reveal">Where I come from</div>
     <div class="story-g">
       <div>
         <h2 class="split reveal">Around computers since I was two.</h2>
@@ -428,7 +576,7 @@ main{position:relative;z-index:1}
 <!-- PROCESS -->
 <section class="proc" id="process" data-sec="process" aria-label="How I work">
   <div class="wrap">
-    <div class="eyebrow reveal"><b>02</b> / How I work</div>
+    <div class="eyebrow reveal">How I work</div>
     <div class="pintro">
       <h2 class="split reveal">My head is usually a bit messy.</h2>
       <p class="reveal" style="--d:1">Tabs and half-written notes tend to pile up. Once I pick a problem, I put the other ideas aside for a while and work through it.</p>
@@ -446,68 +594,10 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- WORK -->
-<section class="work" id="work" data-sec="work">
-  <div class="wrap">
-    <div class="eyebrow reveal"><b>03</b> / Selected work</div>
-    <div class="whead">
-      <h2 class="split reveal">All of it is open source.</h2>
-      <p class="reveal" style="--d:1">Hover a row for a peek. Each one links to its GitHub repository.</p>
-    </div>
-    <div class="list">
-      <a class="row reveal" href="https://github.com/lazypanic999/tunnelscope" target="_blank" rel="noopener" data-img="https://dogukansaglik.com/assets/projects/tunnelscope-v07-report.png">
-        <span class="no">01</span>
-        <div><h3>TunnelScope</h3>
-          <p class="sum">Ping works, SSH works, but a big file copy over the VPN hangs. TunnelScope sends probes of different sizes to a small receiver on the far end and records what happens to each one: acknowledged, rejected locally, or timed out.</p>
-          <p class="note">169 tests pass, and three people outside the project have sent pull requests. Tested in controlled labs on WireGuard, OpenVPN and Calico. No report from a production VPN yet.</p>
-          <div class="thumb"><img loading="lazy" alt="TunnelScope offline HTML report" src="https://dogukansaglik.com/assets/projects/tunnelscope-v07-report.png" onerror="this.parentNode.remove()"></div></div>
-        <div class="side"><div class="tg"><span>Python</span><span>Networking</span><span>IPv4 / IPv6</span></div><span class="ver">v0.9.6 alpha · on PyPI</span></div>
-        <span class="ar" aria-hidden="true">↗</span>
-      </a>
-      <a class="row reveal" href="https://github.com/lazypanic999/CorePulse" target="_blank" rel="noopener" data-img="https://dogukansaglik.com/assets/projects/corepulse-dashboard-verified-lab.jpg">
-        <span class="no">02</span>
-        <div><h3>CorePulse</h3>
-          <p class="sum">Breaks a small 5G core on purpose, then measures whether the service really comes back, not just the pod. It checks UE-to-UPF ping, N2 and PFCP events, and pod CPU and memory.</p>
-          <p class="note">In one lab test, the phone registered but traffic failed. The gNB was advertising 0.0.0.0 as its GTP address. Using its actual pod IP fixed the path, and all five external ping checks passed. Results hold for this lab. Live model prediction isn't built yet.</p>
-          <div class="thumb"><img loading="lazy" alt="CorePulse service path dashboard" src="https://dogukansaglik.com/assets/projects/corepulse-dashboard-verified-lab.jpg" onerror="this.parentNode.remove()"></div></div>
-        <div class="side"><div class="tg"><span>Go</span><span>Kubernetes</span><span>Open5GS</span><span>UERANSIM</span></div><span class="ver">v0.2.4 preview</span></div>
-        <span class="ar" aria-hidden="true">↗</span>
-      </a>
-      <a class="row reveal" href="https://github.com/lazypanic999/open5gs-ueransim-kubernetes" target="_blank" rel="noopener" data-dg="1">
-        <span class="no">03</span>
-        <div><h3>Open5GS + UERANSIM</h3>
-          <p class="sum">A 5G standalone network that rebuilds from scratch on Kubernetes. A simulated phone registers, opens a session and sends traffic through the core. Built together with Alperen Gül, and CorePulse runs on top of it.</p>
-          <div class="thumb"><div class="dg"><div class="r"><b>UE</b><s></s><b>gNB</b><s></s><b class="c">5G core</b></div><div class="k">AMF · SMF · UPF on Kubernetes</div></div></div></div>
-        <div class="side"><div class="tg"><span>Kubernetes</span><span>Helm</span><span>Bash</span><span>GitHub Actions</span></div><span class="ver">Shared lab</span></div>
-        <span class="ar" aria-hidden="true">↗</span>
-      </a>
-      <a class="row reveal" href="https://github.com/lazypanic999/Itinerarium" target="_blank" rel="noopener" data-img="https://dogukansaglik.com/assets/projects/itinerarium-plan.jpeg">
-        <span class="no">04</span>
-        <div><h3>Itinerarium</h3>
-          <p class="sum">Type a destination and a language model plans the trip day by day. A map, weather, a currency converter and a travel journal live in the same app, on web and Android from one codebase.</p>
-          <div class="thumb"><img loading="lazy" alt="Itinerarium day-by-day trip plan" src="https://dogukansaglik.com/assets/projects/itinerarium-plan.jpeg" onerror="this.parentNode.remove()"></div></div>
-        <div class="side"><div class="tg"><span>JavaScript</span><span>Capacitor</span><span>Node.js</span><span>NVIDIA NIM</span><span>Leaflet</span></div><span class="ver">Web + Android</span></div>
-        <span class="ar" aria-hidden="true">↗</span>
-      </a>
-    </div>
-
-    <div class="more">
-      <a class="card reveal" href="https://github.com/lazypanic999/OpsCommand" target="_blank" rel="noopener"><h4>OpsCommand <em>↗</em></h4><p>Team chat and Kubernetes commands on one screen. A course project I built with a team.</p><div class="tg"><span>React</span><span>Node.js</span><span>WebSocket</span><span>MongoDB</span></div></a>
-      <a class="card reveal" style="--d:1" href="https://github.com/lazypanic999/two-server-wordpress-lab" target="_blank" rel="noopener"><h4>Two-Server WordPress Lab <em>↗</em></h4><p>Web server and database split across two virtual machines, with the remote database connection checked end to end.</p><div class="tg"><span>Ubuntu</span><span>Debian</span><span>MariaDB</span><span>Apache</span></div></a>
-      <a class="card reveal" style="--d:2" href="https://github.com/lazypanic999/doguboxd" target="_blank" rel="noopener"><h4>Doguboxd <em>↗</em></h4><p>My own film diary with a TMDB catalog, a watchlist, half-star ratings and Letterboxd import. The web version is live and Android is in testing.</p><div class="tg"><span>JavaScript</span><span>Cloudflare Workers</span><span>TMDB</span></div></a>
-      <a class="card reveal" href="https://github.com/lazypanic999/world-cup-draft-game" target="_blank" rel="noopener"><h4>World Cup Draft Game <em>↗</em></h4><p>Pick a formation, spin a wheel for each position, then watch your squad play a 16-team World Cup with live commentary.</p><div class="tg"><span>React</span><span>Vite</span><span>CSS</span></div></a>
-      <a class="card reveal" style="--d:1" href="https://github.com/lazypanic999/huawei-band-nabiz-widget" target="_blank" rel="noopener"><h4>Huawei Band Widget <em>↗</em></h4><p>A small always-on-top Windows window that shows heart rate, read from the local address of Huawei HR Overlay.</p><div class="tg"><span>Python</span><span>Tkinter</span></div></a>
-      <a class="card reveal" style="--d:2" href="https://github.com/orkunisitmak/banana-studio/pull/145" target="_blank" rel="noopener"><h4>Open source contributions <em>↗</em></h4><p>Three pull requests merged into banana-studio. Two more are in review at clipboardline and nashi-app.</p><div class="tg"><span>Downloads</span><span>Package size</span><span>Windows security</span></div></a>
-    </div>
-    <div class="links2"><a class="pill mag" href="https://github.com/lazypanic999" target="_blank" rel="noopener">All repositories on GitHub ↗</a></div>
-  </div>
-  <div class="pv" id="pv" aria-hidden="true"><img id="pvImg" alt="" hidden><div class="dg" id="pvDg" hidden><div class="r"><b>UE</b><s></s><b>gNB</b><s></s><b class="c">5G core</b></div><div class="k">AMF · SMF · UPF on Kubernetes</div></div></div>
-</section>
-
 <!-- LEARNING -->
 <section class="learn" id="learn" data-sec="learn">
   <div class="wrap">
-    <div class="eyebrow reveal"><b>04</b> / Still exploring</div>
+    <div class="eyebrow reveal">Still exploring</div>
     <div class="learn-g">
       <div>
         <h2 class="split reveal">What I use and what I'm learning.</h2>
@@ -541,13 +631,13 @@ main{position:relative;z-index:1}
 <!-- EXPERIENCE -->
 <section class="exp" id="experience" data-sec="experience">
   <div class="wrap">
-    <div class="eyebrow reveal"><b>05</b> / Experience</div>
+    <div class="eyebrow reveal">Experience</div>
     <h2 class="split reveal">Where I've worked.</h2>
     <div class="xr reveal"><div class="dt"><b>Jul to Aug 2026</b><span>Bolu, Türkiye</span></div><div><h3>Adsatek</h3><div class="role">IT Support &amp; Systems Intern</div></div><p>Fixed hardware and operating system problems for users. Took disk images with Acronis and Norton Ghost, installed machines, and restored broken ones.</p></div>
     <div class="xr reveal"><div class="dt"><b>Jun to Jul 2026</b><span>Ankara, Türkiye</span></div><div><h3>BLC Communication &amp; Security</h3><div class="role">Cloud &amp; DevOps Intern</div></div><p>Entered the IP addresses and devices of a five-server cluster into NetBox. Managed Docker deployments across development, test and production.</p></div>
     <div class="xr reveal"><div class="dt"><b>Jan 2026</b><span>Ankara, Türkiye</span></div><div><h3>BLC Communication &amp; Security</h3><div class="role">Cloud &amp; DevOps Intern</div></div><p>Built an OpenStack environment on Ubuntu with 3 hypervisors and 7 virtual machines. Ran NetBox and OpenProject in Docker and worked on Kubernetes.</p></div>
     <div class="xr reveal"><div class="dt"><b>Jan 2025</b></div><div><h3>Docuart Information Technologies</h3><div class="role">Full-Stack Developer Intern</div></div><p>Wrote a library management system with React and Node.js. Stored the data in both MongoDB and a relational SQL database.</p></div>
-    <div class="edu reveal"><span class="mono">Education</span><strong>OSTİM Technical University</strong><span>B.Sc. Computer Engineering · 2023 to present</span><a class="pill mag" href="https://dogukansaglik.com/assets/Dogukan-Saglik-CV.pdf" target="_blank" rel="noopener">Open my CV ↗</a></div>
+    <div class="edu reveal"><span class="mono">Education</span><strong>OSTİM Technical University</strong><span>B.Sc. Computer Engineering · 2023 to present</span><a class="pill mag" href="/assets/Dogukan-Saglik-CV.pdf?v=20261205" target="_blank" rel="noopener">Open my CV ↗</a></div>
   </div>
 </section>
 
@@ -560,7 +650,7 @@ main{position:relative;z-index:1}
 <!-- CONTACT -->
 <section class="contact" id="contact" data-sec="contact">
   <div class="wrap">
-    <div class="eyebrow reveal"><b>06</b> / Next</div>
+    <div class="eyebrow reveal">Contact</div>
     <h2 class="split reveal">Got a job or internship in mind?</h2>
     <div class="ptxt"><canvas id="ptxt" aria-hidden="true"></canvas></div>
     <a class="mail reveal" href="mailto:dogukansaglik8563@gmail.com">dogukansaglik8563@gmail.com</a>
@@ -568,11 +658,11 @@ main{position:relative;z-index:1}
       <button class="pill solid mag" id="copy" type="button">Copy address</button>
       <a class="pill mag" href="https://mail.google.com/mail/?view=cm&fs=1&to=dogukansaglik8563%40gmail.com" target="_blank" rel="noopener">Write in Gmail ↗</a>
       <a class="pill mag" href="https://github.com/lazypanic999" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="pill mag" href="https://www.linkedin.com/in/do%C4%9Fukan-sa%C4%9Flik-4515a5288/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="pill mag" href="https://dogukansaglik.com/assets/Dogukan-Saglik-CV.pdf" target="_blank" rel="noopener">CV ↓</a>
+      <a class="pill mag" href="https://www.linkedin.com/in/dogukansaglik" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pill mag" href="/assets/Dogukan-Saglik-CV.pdf?v=20261205" target="_blank" rel="noopener">Open CV ↗</a>
     </div>
     <canvas class="city" id="city" aria-hidden="true"></canvas>
-    <div class="foot mono"><span>© 2026 Doğukan Sağlık · <span class="wm wm-s"><span class="wl">lazypanic</span><span class="wd">.dev</span></span></span><span>Sound starts at your first click. Switch it off in the top bar.</span><a href="#top">Back to top ↑</a></div>
+    <div class="foot mono"><span>© 2026 Doğukan Sağlık · <span class="wm wm-s"><span class="wl">lazypanic</span><span class="wd">.dev</span></span></span><a href="#top">Back to top ↑</a></div>
   </div>
 </section>
 </main>
@@ -592,9 +682,9 @@ const LIME = [216,255,0];
 
 /* ================= SOUND (all synthesised, no files) ================= */
 const Snd = (() => {
-  let ctx = null, master = null, send = null, on = false, pref = true, amb = null, nbuf = null, timers = [];
+  let ctx = null, master = null, send = null, on = false, pref = false, amb = null, nbuf = null, timers = [];
   let mood = 'main', holeWant = false, holeL = null;
-  try { if (localStorage.getItem('snd') === '0') pref = false; } catch (e) {}
+  try { pref = localStorage.getItem('snd') === '1'; } catch (e) {}
   const save = () => { try { localStorage.setItem('snd', pref ? '1' : '0'); } catch (e) {} };
   const last = {};
   const gate = (k, ms) => { const n = performance.now(); if (last[k] && n - last[k] < ms) return false; last[k] = n; return true; };
@@ -687,7 +777,7 @@ const Snd = (() => {
   }
   function stopAudio() { stopAmbient(); holeFade(); on = false; }
   document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });
-  // browsers only allow audio after a click, tap or key press, so "on by default" starts at the first one
+  // Restore a visitor’s sound preference after their first interaction.
   const arm = () => { if (pref && !on) startAudio(); if (on) { removeEventListener('pointerdown', arm, true); removeEventListener('keydown', arm, true); } };
   addEventListener('pointerdown', arm, true); addEventListener('keydown', arm, true);
   return {
