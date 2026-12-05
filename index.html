@@ -363,7 +363,7 @@ main{position:relative;z-index:1}
 .bh-cap{position:absolute;left:var(--gut);right:var(--gut);bottom:14px;display:flex;justify-content:space-between;gap:20px;color:var(--mut);pointer-events:none}
 </style>
 <link rel="stylesheet" href="/portfolio-work.css">
-<script src="/portfolio-work.js" defer></script>
+<script src="/portfolio-work.js?v=20261205-sound" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -667,6 +667,7 @@ main{position:relative;z-index:1}
 </section>
 </main>
 
+<script src="/portfolio-sound.js"></script>
 <script>
 (() => {
 'use strict';
@@ -679,143 +680,6 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const PAL = [[59,91,217],[245,197,24],[224,73,42],[216,255,0],[38,51,95]];
 const LIME = [216,255,0];
-
-/* ================= SOUND (all synthesised, no files) ================= */
-const Snd = (() => {
-  let ctx = null, master = null, send = null, on = false, pref = false, amb = null, nbuf = null, timers = [];
-  let mood = 'main', holeWant = false, holeL = null;
-  try { pref = localStorage.getItem('snd') === '1'; } catch (e) {}
-  const save = () => { try { localStorage.setItem('snd', pref ? '1' : '0'); } catch (e) {} };
-  const last = {};
-  const gate = (k, ms) => { const n = performance.now(); if (last[k] && n - last[k] < ms) return false; last[k] = n; return true; };
-  const PENT = [0, 2, 4, 7, 9];
-  const note = (deg, base) => (base || 220) * Math.pow(2, (PENT[((deg % 5) + 5) % 5] + 12 * Math.floor(deg / 5)) / 12);
-  function ensure() {
-    if (ctx) return ctx;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    ctx = new AC();
-    const comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination);
-    master = ctx.createGain(); master.gain.value = .85; master.connect(comp);
-    const len = ctx.sampleRate * 1.8, ir = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    const conv = ctx.createConvolver(); conv.buffer = ir;
-    send = ctx.createGain(); send.gain.value = .2; send.connect(conv); conv.connect(master);
-    nbuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    return ctx;
-  }
-  function tone(f0, f1, dur, vol, type, delay, lp) {
-    if (!on || !ctx) return;
-    const t = ctx.currentTime + (delay || 0), o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-    o.type = type || 'sine'; f.type = 'lowpass'; f.frequency.value = lp || 6000;
-    o.frequency.setValueAtTime(f0, t);
-    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + .006);
-    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(f); f.connect(g); g.connect(master); g.connect(send);
-    o.start(t); o.stop(t + dur + .04);
-  }
-  function hiss(dur, vol, f0, f1, delay, q) {
-    if (!on || !ctx) return;
-    const t = ctx.currentTime + (delay || 0), s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = nbuf; f.type = 'bandpass'; f.Q.value = q || 2;
-    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.05, dur / 3));
-    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .04);
-  }
-  /* ---- background: a few soft bell notes now and then, no sustained hum ---- */
-  const AMB = { main: { base: 196, vol: .02, gap: [3.2, 6.5] }, soft: { base: 147, vol: .011, gap: [5, 9] } };
-  const SCALE = [0, 2, 4, 7, 9, 12];
-  function bell(f, vol) {
-    tone(f, 0, 3.2, vol, 'sine', 0, 2200);
-    tone(f * 2.003, 0, 1.6, vol * .25, 'sine', 0, 2600);
-  }
-  function startAmbient() {
-    if (amb) return;
-    amb = { on: true, tm: 0 };
-    const next = () => {
-      if (!amb) return;
-      const m = AMB[mood], n = SCALE[(Math.random() * SCALE.length) | 0];
-      if (on && ctx && ctx.state === 'running') {
-        bell(m.base * Math.pow(2, n / 12), m.vol);
-        if (Math.random() < .3) bell(m.base * Math.pow(2, SCALE[(Math.random() * 4) | 0] / 12) * 1.5, m.vol * .6);
-      }
-      amb.tm = setTimeout(next, (m.gap[0] + Math.random() * (m.gap[1] - m.gap[0])) * 1000);
-    };
-    amb.tm = setTimeout(next, 1800);
-  }
-  function stopAmbient() {
-    if (!amb) return;
-    clearTimeout(amb.tm); amb = null;
-  }
-  /* ---- black hole: a slow deep pulse now and then; the low swell only appears while you spin it ---- */
-  function holeBuild() {
-    if (holeL || !on || !ctx) return;
-    const t = ctx.currentTime;
-    const out = ctx.createGain(); out.gain.value = 0; out.connect(master); out.connect(send);
-    const mk = (type, f, v) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(out); o.start(t); return o; };
-    const sub1 = mk('sine', 46, 1), sub2 = mk('sine', 69, .4);
-    const pulse = setInterval(() => { if (on && holeL) tone(58, 36, 1.4, .07, 'sine'); }, 5200);
-    holeL = { out, sub1, sub2, pulse, nodes: [sub1, sub2] };
-  }
-  function holeFade() {
-    if (!holeL) return;
-    const h = holeL; holeL = null; clearInterval(h.pulse); const t = ctx.currentTime;
-    h.out.gain.cancelScheduledValues(t); h.out.gain.setValueAtTime(h.out.gain.value, t); h.out.gain.linearRampToValueAtTime(0, t + 1);
-    setTimeout(() => h.nodes.forEach(n => { try { n.stop(); } catch (e) {} }), 1200);
-  }
-  function startAudio() {
-    if (on) return true;
-    if (!ensure()) return false;
-    ctx.resume(); on = true; startAmbient(); if (holeWant) holeBuild();
-    [0, 2, 4, 7].forEach((d, i) => tone(note(d, 330), 0, .5, .05, 'triangle', i * .07, 3500));
-    return true;
-  }
-  function stopAudio() { stopAmbient(); holeFade(); on = false; }
-  document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });
-  // Restore a visitor’s sound preference after their first interaction.
-  const arm = () => { if (pref && !on) startAudio(); if (on) { removeEventListener('pointerdown', arm, true); removeEventListener('keydown', arm, true); } };
-  addEventListener('pointerdown', arm, true); addEventListener('keydown', arm, true);
-  return {
-    get on() { return on; },
-    get pref() { return pref; },
-    toggle() {
-      if (pref) { pref = false; save(); if (on) stopAudio(); return false; }
-      pref = true; save(); startAudio(); return true;
-    },
-    mood(m) { mood = m; },
-    holeStart() { holeWant = true; holeBuild(); },
-    holeStop() { holeWant = false; holeFade(); },
-    holeSet(boost) {
-      if (!holeL || !ctx) return; const t = ctx.currentTime;
-      holeL.out.gain.setTargetAtTime(boost > .03 ? boost * .22 : 0, t, .25);
-      holeL.sub1.frequency.setTargetAtTime(46 * (1 + boost * .9), t, .2); holeL.sub2.frequency.setTargetAtTime(69 * (1 + boost * .9), t, .2);
-    },
-    hole() {
-      if (!on || !gate('hole', 700)) return;
-      tone(190, 26, 1.9, .26, 'sine'); tone(95, 30, 2.2, .18, 'sine', .03);
-      hiss(1.6, .09, 2600, 70, 0, .45); hiss(.5, .05, 260, 900, 0, .7);
-      [7, 4, 2, 0].forEach((d, i) => tone(note(d + 5, 220), 0, 1.1, .02, 'sine', .15 + i * .12, 1800));
-    },
-    tick() { if (on && gate('tick', 70)) tone(note((Math.random() * 5) | 0, 880), 0, .07, mood === 'soft' ? .016 : .028, 'triangle', 0, 3200); },
-    click() { if (on && gate('click', 90)) { tone(988, 988, .07, .04, 'triangle', 0, 2400); tone(1319, 1319, .2, .035, 'sine', .07, 2400); } },
-    type() { if (on && gate('type', 24)) { hiss(.025, .03, 2200 + Math.random() * 1500, 3800, 0, 1.2); tone(180 + Math.random() * 60, 120, .03, .03, 'sine'); } },
-    paint(x, dist) { if (on && gate('paint', 85)) tone(note(Math.floor(clamp(x) * 9) + 3, 220), 0, .45, .03 + Math.min(.03, dist * .004), 'triangle', 0, 2600); },
-    pop(x) {
-      if (!on || !gate('pop', 120)) return;
-      tone(260, 980, .14, .08, 'sine'); hiss(.22, .035, 4200, 700, 0, 1);
-      const b = Math.floor(clamp(x) * 4);
-      [0, 2, 4].forEach((d, i) => tone(note(b + d + 5, 220), 0, .35, .035, 'triangle', .04 + i * .06, 3500));
-    },
-    pass() { if (on && gate('pass', 800)) { [0, 2, 4].forEach((d, i) => tone(note(d + 2, 220), 0, .7, .028, 'triangle', i * .05, 2200)); hiss(.4, .012, 500, 2600); } },
-    shake() { if (on && gate('shake', 400)) { hiss(.5, .05, 4000, 300, 0, .8); tone(140, 55, .3, .09, 'sine'); [4, 2, 0].forEach((d, i) => tone(note(d + 5, 220), 0, .25, .03, 'triangle', .25 + i * .07, 2000)); } },
-    step() { if (on && gate('step', 200)) tone(330, 495, .12, .04, 'triangle'); }
-  };
-})();
 
 /* ================= PIXEL FIELD ENGINE ================= */
 function Field(canvas, o) {
@@ -925,7 +789,6 @@ const heroEl = $('#hero'), pcv = $('#paintCv'), phint = $('#phint');
     const R = 2.4 + Math.min(dist, 8) * .22;
     for (let s = 1; s <= n; s++) stamp(Math.round(px + dx * s / n), Math.round(py + dy * s / n), R, amt);
     px = ci; py = cj;
-    if (dist > .3) Snd.paint(x / W, dist);
   }
   function frame(now) {
     raf = 0; if (!vis) return;
@@ -983,7 +846,7 @@ const heroEl = $('#hero'), pcv = $('#paintCv'), phint = $('#phint');
     idle = 0;
     stamp(Math.round(x / CELL), Math.round(y / CELL), 8, .9);
     waves.push({ x: x / CELL, y: y / CELL, r: 1 });
-    Snd.pop(x / W);
+    Snd.play('tap');
   });
   new IntersectionObserver(es => {
     vis = es[0].isIntersecting;
@@ -1061,7 +924,7 @@ const heroEl = $('#hero'), pcv = $('#paintCv'), phint = $('#phint');
     if (e.target.closest && e.target.closest('#hero,a,button,summary,input,textarea,select,[role=button],.row,.card,.pbox,.flow,.bh-stage,.area,.pill')) return;
     const ci = Math.round(e.clientX / CELL), cj = Math.round(e.clientY / CELL);
     waves.push({ x: ci, y: cj, r: 1 });
-    Snd.pop(e.clientX / innerWidth);
+    Snd.play('tap');
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
   });
   document.documentElement.addEventListener('pointerleave', () => { px = null; });
@@ -1162,7 +1025,7 @@ if (!fine) $('#pcapHint').textContent = 'Tap to see the original';
   }
   box.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
   box.addEventListener('pointerleave', () => { mx = my = -9999; });
-  box.addEventListener('pointerdown', () => { shake = 1; Snd.shake(); });
+  box.addEventListener('pointerdown', () => { shake = 1; Snd.play('confirm'); });
   new IntersectionObserver(es => {
     vis = es[0].isIntersecting;
     if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
@@ -1198,20 +1061,13 @@ $$('.split').forEach(h => {
 const rio = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in'); rio.unobserve(e.target);
-  if (e.target.classList.contains('split')) {
-    const n = $$('.w', e.target).length;
-    for (let i = 0; i < n; i++) setTimeout(() => Snd.type(), 90 + i * 70);
-  }
 }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
 $$('.reveal').forEach(el => rio.observe(el));
-const navLinks = $$('[data-nav]'); let firstSec = true;
+const navLinks = $$('[data-nav]');
 const sio = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const id = e.target.id;
   navLinks.forEach(a => a.classList.toggle('act', a.dataset.nav === id));
-  Snd.mood(id === 'work' ? 'soft' : 'main');
-  if (firstSec) { firstSec = false; return; }
-  Snd.pass();
 }), { threshold: 0, rootMargin: '-45% 0px -50% 0px' });
 $$('[data-sec]').forEach(s => sio.observe(s));
 
@@ -1304,13 +1160,10 @@ if (fine) {
     }), { passive: true });
   }
 }
-let lastHover = null;
-document.addEventListener('pointerover', e => {
-  const t = e.target.closest('a,button,.row,.area,.card');
-  if (t && t !== lastHover) Snd.tick();
-  lastHover = t;
+document.addEventListener('click', e => {
+  const control = e.target.closest('a,button,summary');
+  if (control && control.id !== 'snd') Snd.play(control.matches('.case-tabs button,summary') ? 'confirm' : 'tap');
 });
-document.addEventListener('click', e => { if (e.target.closest('a,button') && !e.target.closest('#snd')) Snd.click(); });
 
 /* ---------- sound toggle ---------- */
 const sb = $('#snd');
@@ -1319,13 +1172,8 @@ const syncSnd = on => {
   sb.setAttribute('aria-label', on ? 'Turn sound effects off' : 'Turn sound effects on');
   $('.sl', sb).textContent = on ? 'Sound on' : 'Sound off';
 };
-syncSnd(Snd.pref);
-sb.addEventListener('click', () => {
-  const on = Snd.toggle();
-  sb.setAttribute('aria-pressed', String(on));
-  sb.setAttribute('aria-label', on ? 'Turn sound effects off' : 'Turn sound effects on');
-  $('.sl', sb).textContent = on ? 'Sound on' : 'Sound off';
-});
+syncSnd(Snd.enabled);
+sb.addEventListener('click', () => syncSnd(Snd.toggle()));
 
 /* ---------- ".dev" drawn in pixels ---------- */
 (() => {
@@ -1501,7 +1349,7 @@ void main() {
   function restView() { target.yaw = REST.yaw; target.pitch = REST.pitch; kick(); }
   stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) aim(e.clientX, e.clientY); });
   stage.addEventListener('pointerleave', () => restView());
-  stage.addEventListener('pointerdown', e => { aim(e.clientX, e.clientY); boost = 1; Snd.hole(); kick(); });
+  stage.addEventListener('pointerdown', e => { aim(e.clientX, e.clientY); boost = 1; Snd.play('drive'); kick(); });
   stage.style.touchAction = 'pan-y';
   function resize() {
     const r = stage.getBoundingClientRect(), cell = r.width < 600 ? 5 : 7;
@@ -1518,7 +1366,6 @@ void main() {
     const k = reduce ? 1 : 1 - Math.exp(-dt * 5);
     view.yaw += (target.yaw - view.yaw) * k; view.pitch += (target.pitch - view.pitch) * k;
     gl.clear(gl.COLOR_BUFFER_BIT);
-    Snd.holeSet(boost, view.yaw);
     gl.uniform1f(uTime, tsim); gl.uniform2f(uView, view.yaw, view.pitch);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (visible && !document.hidden && !reduce) raf = requestAnimationFrame(frame);
@@ -1526,7 +1373,7 @@ void main() {
   function kick() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   resize();
   new ResizeObserver(() => { resize(); if (reduce) { visible = true; kick(); } }).observe(stage);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { kick(); Snd.holeStart(); } else Snd.holeStop(); }).observe(stage);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(stage);
   if (reduce) { visible = true; last = performance.now(); frame(last + 16); }
 })();
 
@@ -1577,7 +1424,7 @@ void main() {
   box.addEventListener('pointerleave', () => { mx = my = -9999; });
   const io = new IntersectionObserver(es => {
     vis = es[0].isIntersecting;
-    if (vis && !started) { started = true; t0 = performance.now(); Snd.pass(); }
+    if (vis && !started) { started = true; t0 = performance.now(); }
     if (vis && !raf) raf = requestAnimationFrame(frame);
   }, { threshold: .25 });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { build(); io.observe(cv); });

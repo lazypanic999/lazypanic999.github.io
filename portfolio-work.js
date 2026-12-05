@@ -43,6 +43,7 @@ tabList.addEventListener('keydown', event => {
 
   event.preventDefault();
   selectProject(tabs[next], true);
+  Snd.play('confirm');
 });
 
 selectProject(tabs[0]);
