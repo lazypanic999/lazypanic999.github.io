@@ -26,7 +26,11 @@ tabs.forEach((tab, index) => {
   tab.setAttribute('aria-controls', panel.id);
   panel.setAttribute('role', 'tabpanel');
   panel.setAttribute('aria-labelledby', tab.id);
-  tab.addEventListener('click', () => selectProject(tab));
+  tab.addEventListener('click', () => {
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    selectProject(tab);
+    Snd.play(tab.dataset.sound);
+  });
 });
 
 tabList.addEventListener('keydown', event => {
@@ -42,8 +46,9 @@ tabList.addEventListener('keydown', event => {
   if (next === undefined) return;
 
   event.preventDefault();
+  if (next === index) return;
   selectProject(tabs[next], true);
-  Snd.play('confirm');
+  Snd.play(tabs[next].dataset.sound);
 });
 
 selectProject(tabs[0]);
