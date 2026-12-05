@@ -282,36 +282,6 @@
   color: var(--lime);
 }
 
-.sound-check {
-  margin-top: 2rem;
-  scroll-margin-top: 80px;
-  padding-block: .85rem;
-  border-block: 1px solid var(--line2);
-}
-
-.sound-check summary {
-  width: fit-content;
-  cursor: pointer;
-  color: var(--lime);
-}
-
-.sound-check p {
-  margin-block: .65rem;
-  max-width: 56ch;
-  font-size: .94rem;
-  color: #c0c2d1;
-}
-
-.sound-samples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-}
-
-.sound-samples button {
-  min-height: 44px;
-}
-
 @media (max-width: 720px) {
   .case-panel,
   .contribution-grid {

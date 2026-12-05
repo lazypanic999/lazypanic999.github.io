@@ -12,14 +12,13 @@ GitHub Pages serves the root of the `main` branch. `CNAME` preserves the custom 
 
 - `index.html`: current content, base styles and pixel effects.
 - `portfolio-work.css` and `portfolio-work.js`: project cards and keyboard-accessible project tabs. All case studies are readable without JavaScript.
-- `portfolio-sound.js`: optional playback for the recordings in `assets/sounds/`. See the [recording credits](assets/sounds/SOURCES.md).
 - `assets/Dogukan-Saglik-CV.pdf`: current resume.
 - `assets/dust-mites.TTF`: the original logo font.
 - `certs/`: certificate PDFs.
 
 Run `python -m http.server 4173` from the repository root to preview locally.
 
-Sound starts off for new visitors and can be enabled from the navigation. The pointer trail plays recorded kalimba notes as it moves, and project tabs each have their own cue. Sound check near the footer previews recordings. Playback stops when the page is hidden. The operating system's reduced-motion preference is respected. Contact links offer email and a copy button.
+Sound starts off for new visitors and can be enabled from the navigation. The operating system's reduced-motion preference is respected. Contact links offer email and a copy button.
 
 The CV opens directly from the home page, experience section and footer. When replacing it, regenerate its preview in `assets/previews/`, update the preview manifest, and update the CV link version in `index.html`.
 
