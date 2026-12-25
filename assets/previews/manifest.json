@@ -3,11 +3,31 @@
     "pages": [
       {
         "src": "assets/previews/Dogukan-Saglik-CV-1.webp",
-        "width": 1061,
+        "width": 1159,
+        "height": 1500
+      },
+      {
+        "src": "assets/previews/Dogukan-Saglik-CV-2.webp",
+        "width": 1159,
         "height": 1500
       }
     ],
-    "sha256": "57d14f0073f6bc0f3a63812d4f3f9f8501a0c50014fffebfd3aabc95a8b10821"
+    "sha256": "df6d86b0660ecf629e4754acd3e1c87af0348ff0f7fcae5545c326e0e3157d1c"
+  },
+  "/assets/Dogukan-Saglik-CV-TR.pdf": {
+    "pages": [
+      {
+        "src": "assets/previews/Dogukan-Saglik-CV-TR-1.webp",
+        "width": 1159,
+        "height": 1500
+      },
+      {
+        "src": "assets/previews/Dogukan-Saglik-CV-TR-2.webp",
+        "width": 1159,
+        "height": 1500
+      }
+    ],
+    "sha256": "35e4885cd22e1a595c31da7363d1ba1633a4bb225a096beb5a4c0fa6cd6b915e"
   },
   "/certs/datacamp-data-visualization-seaborn.pdf": {
     "pages": [

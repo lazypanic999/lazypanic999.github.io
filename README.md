@@ -13,6 +13,7 @@ GitHub Pages serves the root of the `main` branch. `CNAME` preserves the custom 
 - `index.html`: current content, base styles and pixel effects.
 - `portfolio-work.css` and `portfolio-work.js`: project cards and keyboard-accessible project tabs. All case studies are readable without JavaScript.
 - `assets/Dogukan-Saglik-CV.pdf`: current resume.
+- `assets/Dogukan-Saglik-CV-TR.pdf`: Turkish version of the resume.
 - `assets/dust-mites.TTF`: the original logo font.
 - `certs/`: certificate PDFs.
 
